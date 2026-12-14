@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>João Paulo Serakides · Agency Machine</title>
+<meta name="description" content="Agency Machine by Orayon. A máquina que leva a sua ideia ao resultado. Todos os links do João Paulo Serakides em um lugar.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e0a08">
+<meta name="site-versao" content="links-v2 · 2026-12-13">
+<meta property="og:title" content="João Paulo Serakides · Agency Machine">
+<meta property="og:description" content="A máquina que leva a sua ideia ao resultado.">
+<meta property="og:image" content="https://augustofonteboa-maker.github.io/links-agency-machine/img/og.jpg">
+<meta property="og:url" content="https://augustofonteboa-maker.github.io/links-agency-machine/v2/">
+<link rel="canonical" href="https://augustofonteboa-maker.github.io/links-agency-machine/v2/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../marca/agency-machine-simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/ativar.webp">
+<link rel="preload" as="image" href="../img/jp-avatar.webp">
+<style>
+/* ===== Tokens (identidade Agency Machine: mesmos do site agencymachine.com.br) ===== */
+:root{
+  --bg:#0e0a08; --bg-2:#140e0b; --panel:#1c1410; --panel-2:#241914;
+  --line:#2e211a; --line-2:#4a3226;
+  --ink:#f5ede4; --ink-2:#dccfc2; --dim:#b3a394;
+  --fire:#ff4d1f; --amber:#ffb224; --coral:#ff8a5b; --sand:#f2c48c;
+  --mint:#7cf0b4;
+  --grad:linear-gradient(120deg,#FFC351 0%,#FF8928 34%,#FF4B29 69%,#C8160C 100%);
+  --f-titulo:"Bricolage Grotesque","Manrope",system-ui,sans-serif;
+  --f-texto:"Manrope",system-ui,sans-serif;
+  --r-card:22px; --r-pill:999px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-texto);color:var(--ink);background:var(--bg);min-height:100svh;overflow-x:clip;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== Fundo: só o ícone do Agency Machine em contorno, com a luz correndo por todas as bordas ===== */
+.fundo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+.marca-fundo{width:min(175vw,135vh,1600px);height:auto;opacity:.9;overflow:visible}
+.marca-fundo path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.marca-fundo .base{stroke:rgba(255,160,60,.2);stroke-width:2.2}
+.marca-fundo .rastro{stroke:url(#gf);stroke-width:3;stroke-dasharray:26 74;opacity:.55;animation:corre var(--t,9s) linear infinite;animation-delay:var(--d,0s)}
+.marca-fundo .ponta{stroke:#FFE3A6;stroke-width:3.8;stroke-dasharray:5 95;stroke-dashoffset:-21;animation:corre-p var(--t,9s) linear infinite;animation-delay:var(--d,0s)}
+.marca-fundo .brilho{filter:drop-shadow(0 0 4px rgba(255,170,70,.95)) drop-shadow(0 0 16px rgba(255,90,30,.7))}
+@keyframes corre{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes corre-p{from{stroke-dashoffset:-21}to{stroke-dashoffset:-121}}
+
+/* ===== Estrutura ===== */
+.pagina{position:relative;z-index:1;width:100%;max-width:520px;margin:0 auto;padding:22px 16px 36px}
+
+/* Perfil */
+.perfil{text-align:center}
+.avatar{position:relative;width:84px;height:84px;margin:0 auto;border-radius:50%;padding:3px;
+  background:conic-gradient(from var(--ang),#FFC351,#FF8928,#FF4B29,#C8160C,#FF8928,#FFC351);animation:gira 6s linear infinite}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);background:var(--panel)}
+.avatar .on{position:absolute;right:3px;bottom:5px;width:15px;height:15px;border-radius:50%;background:var(--mint);border:3px solid var(--bg);box-shadow:0 0 0 0 rgba(124,240,180,.6);animation:pulsa 2.4s ease-out infinite}
+@keyframes gira{to{--ang:360deg}}
+@keyframes pulsa{70%{box-shadow:0 0 0 10px rgba(124,240,180,0)}100%{box-shadow:0 0 0 0 rgba(124,240,180,0)}}
+.nome{font-family:var(--f-titulo);font-weight:800;font-size:clamp(23px,6.4vw,28px);line-height:1.08;letter-spacing:-.015em;margin-top:10px}
+.marca-linha{display:inline-flex;align-items:center;gap:7px;margin-top:4px;color:var(--ink-2);font-size:14px;font-weight:600}
+.marca-linha svg{width:20px;height:19px;flex:none}
+.frase{margin:6px auto 0;max-width:34ch;font-size:15.5px;line-height:1.4;color:var(--ink);text-wrap:balance}
+.redes{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.redes a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line-2);color:var(--ink-2);transition:background .3s,color .3s,border-color .3s,transform .15s}
+.redes a:hover{background:var(--grad);color:#1a0d06;border-color:transparent}
+.redes a:active{transform:scale(.94)}
+.redes svg{width:18px;height:18px}
+
+/* Rótulos de grupo */
+.rotulo{display:flex;align-items:center;gap:12px;margin:22px 2px 10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.rotulo::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+
+/* ===== Cartões de link ===== */
+.links{display:grid;gap:10px}
+.card{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:var(--r-card);background:var(--panel);
+  border:0;aspect-ratio:16/5.4;min-width:0;container-type:inline-size;transition:transform .2s var(--ease),border-color .4s,box-shadow .4s;
+  -webkit-tap-highlight-color:transparent}
+.card .foto{position:absolute;top:0;right:0;left:auto;z-index:-2;width:auto;height:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;transform-origin:70% 50%;transition:transform 1.1s var(--ease);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(14,10,8,.7) 0%,rgba(14,10,8,.45) 45%,rgba(14,10,8,0) 75%)}
+.card .txt{position:absolute;left:0;bottom:0;top:0;width:66%;padding:0 0 0 5.5cqw;display:flex;flex-direction:column;justify-content:center}
+.card h2{font-family:var(--f-titulo);font-weight:800;font-size:clamp(16px,5.4cqw,26px);line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+.card p{margin-top:.9cqw;font-size:clamp(12px,3.5cqw,15px);line-height:1.35;color:var(--ink-2);text-wrap:pretty}
+.seta{position:absolute;top:50%;right:3.4cqw;margin-top:-17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(20,14,11,.45);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--ink);transition:background .35s,color .35s,transform .35s var(--ease),border-color .35s}
+.seta svg{width:16px;height:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-bottom:1.8cqw;padding:4px 10px;border-radius:var(--r-pill);
+  font-size:clamp(12px,3.3cqw,12.5px);font-weight:700;letter-spacing:.04em;white-space:nowrap;background:rgba(255,178,36,.12);color:var(--amber);border:1px solid rgba(255,178,36,.28)}
+.chip i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:pisca 1.6s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.35}}
+
+/* Borda com luz circulando (cometa). O pai leva o brilho (drop-shadow vem depois da máscara do filho) */
+.aro{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,137,40,.95)) drop-shadow(0 0 14px rgba(255,77,31,.55))}
+.aro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;
+  background:conic-gradient(from var(--ang),rgba(255,255,255,.07) 0deg,rgba(255,255,255,.07) 200deg,rgba(200,22,12,.0) 205deg,#C8160C 268deg,#FF4B29 310deg,#FF8928 338deg,#FFE3A6 356deg,rgba(255,255,255,.07) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:gira var(--vel,5s) linear infinite;animation-delay:var(--atraso,0s)}
+.links > .card:nth-of-type(2) .aro::before{--atraso:-1.3s;--vel:5.4s}
+.links > .card:nth-of-type(3) .aro::before{--atraso:-2.9s;--vel:4.8s}
+.links > .card:nth-of-type(4) .aro::before{--atraso:-0.6s;--vel:5.8s}
+.links > .card:nth-of-type(5) .aro::before{--atraso:-3.7s;--vel:5.1s}
+.links > .card:nth-of-type(6) .aro::before{--atraso:-2.1s;--vel:5.5s}
+
+@media (hover:hover){
+  .card:hover{box-shadow:0 18px 50px -20px rgba(255,77,31,.55)}
+  .card:hover .aro{filter:drop-shadow(0 0 7px rgba(255,160,60,1)) drop-shadow(0 0 22px rgba(255,77,31,.8))}
+  .card:hover .foto{transform:scale(1.05)}
+  .card:hover .seta{background:var(--grad);color:#1a0d06;border-color:transparent;transform:rotate(-45deg)}
+}
+.card:active{transform:scale(.98)}
+.card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* Cartão principal: borda girando + botão */
+.card--hero{aspect-ratio:4/5;min-height:0;border:0;padding:2px;background:conic-gradient(from var(--ang),#C8160C,#FF4B29,#FFC351,#FF8928,#C8160C 60%,rgba(255,137,40,.15) 75%,#C8160C);
+  animation:gira 5s linear infinite;box-shadow:0 30px 80px -30px rgba(255,77,31,.6),0 0 22px -6px rgba(255,137,40,.55)}
+.card--hero .miolo{display:block;position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;border-radius:calc(var(--r-card) - 2px);background:var(--panel)}
+/* Cartão principal na horizontal, como os outros: cena atrás, texto à esquerda */
+.card--hero{aspect-ratio:16/7.4}
+.card--hero .foto{object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.card--hero::before{display:none}
+.card--hero .miolo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,10,8,.75) 0%,rgba(14,10,8,.45) 45%,rgba(14,10,8,0) 72%)}
+.card--hero .miolo{container-type:inline-size}
+.card--hero .txt{width:66%;padding:0 0 0 6cqw;justify-content:center}
+.card--hero .chip{margin-bottom:1.8cqw;font-size:clamp(12px,3.2cqw,12.5px);padding:.4em .85em;white-space:nowrap}
+.card--hero h2{font-size:min(6.4cqw,40px);line-height:1.02}
+.card--hero h2 .ln{display:block;white-space:nowrap}
+.card--hero h2 .dg{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:.08em}
+.card--hero p{font-size:clamp(11px,3.4cqw,15px);margin-top:.8cqw;white-space:nowrap}
+.botao{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;margin-top:2.6cqw;min-height:clamp(36px,10.5cqw,48px);padding:0 1.3em;align-self:flex-start;white-space:nowrap;
+  border-radius:var(--r-pill);background:var(--grad);color:#1a0d06;font-weight:800;font-size:clamp(13px,4cqw,16.5px);letter-spacing:.005em;overflow:hidden;
+  transition:filter .3s,transform .15s}
+.botao::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:brilho 3.6s var(--ease) infinite 1.2s}
+@keyframes brilho{40%,100%{transform:translateX(120%)}}
+.botao svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+@media (hover:hover){.card--hero:hover .botao{filter:brightness(1.1)}.card--hero:hover .botao svg{transform:translateX(4px)}.card--hero:hover{box-shadow:0 34px 90px -28px rgba(255,77,31,.8)}}
+
+/* Prêmio: acento verde-menta da campanha */
+.card--premio .aro{filter:drop-shadow(0 0 5px rgba(124,240,180,.95)) drop-shadow(0 0 14px rgba(124,240,180,.45))}
+.card--premio .aro::before{background:conic-gradient(from var(--ang),rgba(124,240,180,.14) 0deg,rgba(124,240,180,.14) 200deg,rgba(40,160,110,0) 205deg,#1f9e6b 270deg,#4fdc9b 320deg,#7CF0B4 342deg,#E6FFF2 356deg,rgba(124,240,180,.14) 360deg)}
+.card--premio .txt{width:72%}
+.card--premio .chip{background:rgba(124,240,180,.1);color:var(--mint);border-color:rgba(124,240,180,.3)}
+@media (hover:hover){.card--premio:hover{box-shadow:0 18px 50px -20px rgba(124,240,180,.4)}
+  .card--premio:hover .aro{filter:drop-shadow(0 0 7px rgba(150,255,200,1)) drop-shadow(0 0 22px rgba(124,240,180,.7))}
+  .card--premio:hover .seta{background:var(--mint)}}
+
+/* Rodapé */
+.rodape{margin-top:46px;text-align:center;color:var(--dim);font-size:13px}
+.rodape img{width:150px;height:auto;margin:0 auto 12px;opacity:.9}
+
+/* Entrada em sequência (só quando o script roda) */
+.js .entra{opacity:0;transform:translateY(18px)}
+.js .entra.ok{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .8s var(--ease)}
+
+/* Celular bem estreito (320 px): um pouco mais de altura para o texto caber */
+@media (max-width:345px){.card{aspect-ratio:16/6.2}.card--hero{aspect-ratio:16/8.2}.card--hero .chip{font-size:10.5px}}
+
+/* ===== Telas maiores: a mesma coluna central, um pouco mais larga ===== */
+@media (min-width:700px){
+  .pagina{max-width:600px;padding:34px 24px 48px}
+  .avatar{width:96px;height:96px}
+  .nome{font-size:32px}
+  .frase{font-size:16.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .entra{opacity:1;transform:none}
+}
+@media (prefers-reduced-transparency:reduce){.seta{backdrop-filter:none;background:var(--panel-2)}}
+
+/* ================= v2: peças que mostram a máquina ================= */
+/* Status no perfil */
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:5px 12px;border-radius:var(--r-pill);font-size:12px;font-weight:700;letter-spacing:.03em;
+  color:var(--mint);background:rgba(124,240,180,.08);border:1px solid rgba(124,240,180,.25)}
+.status i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:pisca 1.6s ease-in-out infinite}
+
+/* Faixa com o que a máquina entrega */
+.faixa{position:relative;margin:16px -16px 0;overflow:hidden;padding:9px 0;border-block:1px solid rgba(255,137,40,.16);
+  background:linear-gradient(90deg,rgba(255,137,40,.03),rgba(255,137,40,.09),rgba(255,137,40,.03));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.faixa__trilho{display:flex;width:max-content;animation:desliza 38s linear infinite}
+.faixa__grupo{display:flex;align-items:center;flex:none}
+.faixa__grupo span{display:inline-flex;align-items:center;gap:14px;padding-right:14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.faixa__grupo span::after{content:"";width:6px;height:6px;border-radius:2px;background:var(--grad);transform:rotate(45deg);box-shadow:0 0 8px rgba(255,137,40,.8)}
+@keyframes desliza{to{transform:translateX(-50%)}}
+
+/* Máquina ao vivo */
+.maquina{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:var(--r-card);container-type:inline-size;
+  padding:clamp(14px,4vw,24px) clamp(14px,4vw,24px) clamp(13px,3.6vw,22px);-webkit-tap-highlight-color:transparent;transition:transform .2s var(--ease),box-shadow .4s;
+  background:
+    radial-gradient(120% 70% at 100% 0%,rgba(255,137,40,.14),transparent 60%),
+    radial-gradient(90% 60% at 0% 100%,rgba(200,22,12,.12),transparent 60%),
+    radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.2px) 0 0/16px 16px,
+    var(--panel)}
+.maquina:active{transform:scale(.985)}
+.maquina:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media (hover:hover){.maquina:hover{box-shadow:0 20px 60px -24px rgba(255,77,31,.6)}.maquina:hover .mq-cta svg{transform:translateX(4px)}}
+.mq-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mq-tit{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.mq-tit svg{width:18px;height:17px}
+.mq-vivo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ff6b4a}
+.mq-vivo i{width:8px;height:8px;border-radius:50%;background:#ff4b29;box-shadow:0 0 0 0 rgba(255,75,41,.7);animation:vivo 1.8s ease-out infinite}
+@keyframes vivo{70%{box-shadow:0 0 0 8px rgba(255,75,41,0)}100%{box-shadow:0 0 0 0 rgba(255,75,41,0)}}
+.mq-chat{display:flex;flex-direction:column;gap:7px;margin-top:3.6cqw;min-height:calc(2 * 38px + 7px)}
+.bal{max-width:86%;padding:8px 13px;border-radius:16px;font-size:clamp(13px,3.9cqw,15.5px);line-height:1.35;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.bal.on{opacity:1;transform:none}
+.bal--eu{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid var(--line-2);border-bottom-right-radius:5px;color:var(--ink)}
+.bal--am{align-self:flex-start;background:linear-gradient(120deg,rgba(255,195,81,.16),rgba(255,75,41,.14));border:1px solid rgba(255,137,40,.35);border-bottom-left-radius:5px;color:var(--ink);font-weight:600}
+.bal .digitando{display:inline-flex;gap:4px;padding:4px 0}
+.bal .digitando b{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pula 1s infinite}
+.bal .digitando b:nth-child(2){animation-delay:.15s}.bal .digitando b:nth-child(3){animation-delay:.3s}
+@keyframes pula{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.4;transform:none}}
+.cursor{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--amber);animation:pisca .8s steps(1) infinite}
+
+.mq-times{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:3.8cqw}
+.time{position:relative;display:flex;flex-direction:column;gap:3px;padding:2.6cqw 2.6cqw 2.4cqw;border-radius:14px;min-width:0;overflow:hidden;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);transition:border-color .4s,background .4s,box-shadow .4s}
+.time__cab{display:flex;align-items:center;gap:6px}
+.time svg{width:17px;height:17px;flex:none;color:var(--dim);transition:color .4s}
+.time b{font-size:clamp(12.5px,3.6cqw,15px);font-weight:800;color:var(--ink-2);letter-spacing:-.005em}
+.time small{font-size:12px;line-height:1.25;color:var(--dim);min-height:2.5em;transition:color .3s}
+.time::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--grad)}
+.time.trab{border-color:rgba(255,137,40,.55);background:rgba(255,137,40,.07)}
+.time.trab svg,.time.trab b{color:var(--amber)}
+.time.trab small{color:var(--ink-2)}
+.time.trab::after{animation:carrega var(--dur,2s) linear forwards}
+@keyframes carrega{to{transform:scaleX(1)}}
+.time.feito{border-color:rgba(124,240,180,.5);background:rgba(124,240,180,.07);box-shadow:0 0 18px -6px rgba(124,240,180,.45)}
+.time.feito svg,.time.feito small{color:var(--mint)}
+.time.feito b{color:var(--ink)}
+.time.feito::after{transform:scaleX(1);background:var(--mint)}
+
+.mq-saida{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:3.2cqw}
+.sai{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:2.6cqw;border-radius:14px;min-width:0;
+  background:linear-gradient(160deg,rgba(255,195,81,.12),rgba(255,75,41,.06));border:1px solid rgba(255,137,40,.3);
+  opacity:.18;filter:saturate(0);transform:translateY(4px);transition:opacity .5s var(--ease),transform .5s var(--ease),filter .5s}
+.sai.on{opacity:1;filter:none;transform:none}
+.sai b{font-size:clamp(12.5px,3.6cqw,15px);font-weight:800}
+.sai em{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1a0d06;background:var(--grad);padding:3px 8px;border-radius:var(--r-pill)}
+.sai em::before{content:"";width:6px;height:6px;border-radius:50%;background:#1a0d06}
+.mq-cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:3.8cqw;font-weight:800;font-size:clamp(14px,4cqw,16px);color:var(--amber)}
+.mq-cta svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+
+/* Números reais */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.num{position:relative;overflow:hidden;border-radius:18px;padding:14px 8px 12px;text-align:center;background:var(--panel);border:1px solid var(--line)}
+.num b{display:block;font-family:var(--f-titulo);font-weight:800;font-size:clamp(26px,8vw,36px);line-height:1;letter-spacing:-.02em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:6px;font-size:12px;line-height:1.3;color:var(--ink-2)}
+.nota{margin:2px 4px 0;font-size:12px;color:var(--dim);text-align:center}
+
+@media (max-width:345px){.time svg{display:none}.time b{font-size:12px}.sai b{font-size:12px}.sai em{font-size:11px;padding:3px 6px}}
+@media (min-width:700px){
+  .faixa{margin:20px 0 0;border-radius:var(--r-pill);border:1px solid rgba(255,137,40,.16)}
+  .num{padding:18px 10px 16px}
+}
+@media (prefers-reduced-motion:reduce){.bal,.sai{opacity:1;transform:none;filter:none}.faixa__trilho{animation:none}}
+</style>
+</head>
+<body>
+<!--
+  Página de links (link na bio) · Agency Machine · João Paulo Serakides
+  Editar links, prazo do Prêmio e redes: bloco CFG no fim da página.
+  Imagens geradas no Magnific (Nano Banana Pro, modo Relax) em 13/12/2026.
+-->
+<div class="fundo" aria-hidden="true">
+  <svg class="marca-fundo" viewBox="-30 -30 723 679">
+    <defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC351"/><stop offset=".45" stop-color="#FF8928"/><stop offset="1" stop-color="#FF4B29"/></linearGradient></defs>
+    <path class="base" d="M546 0C610.617 0 663 52.383 663 117V399.259C663 463.876 610.617 516.259 546 516.259H526.774V618.999L367.164 516.259H117C52.383 516.259 0 463.876 0 399.259V117C0 52.383 52.383 0 117 0H546Z"/><path class="base" d="M533 45.188C578.287 45.188 615 81.9 615 127.188V389.188C615 434.475 578.287 471.188 533 471.188H527V566.989L374.258 471.188H130C84.713 471.187 48 434.475 48 389.188V127.188C48 81.9 84.713 45.188 130 45.188H533Z"/><path class="base" d="M159.0 151V232A22.5 22.5 0 0 0 204.0 232V151A22.5 22.5 0 0 0 159.0 151Z"/><path class="base" d="M265.5 151V232A22.5 22.5 0 0 0 310.5 232V151A22.5 22.5 0 0 0 265.5 151Z"/><path class="base" d="M332.0 318A68.5 68.5 0 1 0 469.0 318A68.5 68.5 0 1 0 332.0 318Z"/><path class="base" d="M377.0 318A23.5 23.5 0 1 0 424.0 318A23.5 23.5 0 1 0 377.0 318Z"/>
+    <g class="brilho"><path class="rastro" pathLength="100" style="--t:11s;--d:0s" d="M546 0C610.617 0 663 52.383 663 117V399.259C663 463.876 610.617 516.259 546 516.259H526.774V618.999L367.164 516.259H117C52.383 516.259 0 463.876 0 399.259V117C0 52.383 52.383 0 117 0H546Z"/><path class="ponta" pathLength="100" style="--t:11s;--d:0s" d="M546 0C610.617 0 663 52.383 663 117V399.259C663 463.876 610.617 516.259 546 516.259H526.774V618.999L367.164 516.259H117C52.383 516.259 0 463.876 0 399.259V117C0 52.383 52.383 0 117 0H546Z"/><path class="rastro" pathLength="100" style="--t:10s;--d:-5s" d="M533 45.188C578.287 45.188 615 81.9 615 127.188V389.188C615 434.475 578.287 471.188 533 471.188H527V566.989L374.258 471.188H130C84.713 471.187 48 434.475 48 389.188V127.188C48 81.9 84.713 45.188 130 45.188H533Z"/><path class="ponta" pathLength="100" style="--t:10s;--d:-5s" d="M533 45.188C578.287 45.188 615 81.9 615 127.188V389.188C615 434.475 578.287 471.188 533 471.188H527V566.989L374.258 471.188H130C84.713 471.187 48 434.475 48 389.188V127.188C48 81.9 84.713 45.188 130 45.188H533Z"/><path class="rastro" pathLength="100" style="--t:4.6s;--d:-1s" d="M159.0 151V232A22.5 22.5 0 0 0 204.0 232V151A22.5 22.5 0 0 0 159.0 151Z"/><path class="ponta" pathLength="100" style="--t:4.6s;--d:-1s" d="M159.0 151V232A22.5 22.5 0 0 0 204.0 232V151A22.5 22.5 0 0 0 159.0 151Z"/><path class="rastro" pathLength="100" style="--t:4.6s;--d:-3.3s" d="M265.5 151V232A22.5 22.5 0 0 0 310.5 232V151A22.5 22.5 0 0 0 265.5 151Z"/><path class="ponta" pathLength="100" style="--t:4.6s;--d:-3.3s" d="M265.5 151V232A22.5 22.5 0 0 0 310.5 232V151A22.5 22.5 0 0 0 265.5 151Z"/><path class="rastro" pathLength="100" style="--t:5.2s;--d:-2s" d="M332.0 318A68.5 68.5 0 1 0 469.0 318A68.5 68.5 0 1 0 332.0 318Z"/><path class="ponta" pathLength="100" style="--t:5.2s;--d:-2s" d="M332.0 318A68.5 68.5 0 1 0 469.0 318A68.5 68.5 0 1 0 332.0 318Z"/><path class="rastro" pathLength="100" style="--t:3.8s;--d:-.7s" d="M377.0 318A23.5 23.5 0 1 0 424.0 318A23.5 23.5 0 1 0 377.0 318Z"/><path class="ponta" pathLength="100" style="--t:3.8s;--d:-.7s" d="M377.0 318A23.5 23.5 0 1 0 424.0 318A23.5 23.5 0 1 0 377.0 318Z"/></g>
+  </svg>
+</div>
+
+<main class="pagina">
+  <header class="perfil entra">
+    <div class="avatar"><img src="../img/jp-avatar.webp" width="300" height="300" alt="João Paulo Serakides"><span class="on" aria-hidden="true"></span></div>
+    <h1 class="nome">João Paulo Serakides</h1>
+    <div class="marca-linha">
+      <svg viewBox="0 0 663 619" aria-hidden="true"><defs><linearGradient id="gm" x1="40" y1="8" x2="552" y2="581" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC351"/><stop offset=".34" stop-color="#FF8928"/><stop offset=".69" stop-color="#FF4B29"/><stop offset="1" stop-color="#C8160C"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#gm)" d="M546 0C610.617 0 663 52.383 663 117V399.259C663 463.876 610.617 516.259 546 516.259H526.774V618.999L367.164 516.259H117C52.383 516.259 0 463.876 0 399.259V117C0 52.383 52.383 0 117 0H546Z M533 45.188C578.287 45.188 615 81.9 615 127.188V389.188C615 434.475 578.287 471.188 533 471.188H527V566.989L374.258 471.188H130C84.713 471.187 48 434.475 48 389.188V127.188C48 81.9 84.713 45.188 130 45.188H533Z"/><path d="M181.5 151V232M288 151V232" stroke="url(#gm)" stroke-width="45" stroke-linecap="round"/><circle cx="400.5" cy="318" r="46" stroke="url(#gm)" stroke-width="45" fill="none"/></svg>
+      Agency Machine · by Orayon
+    </div>
+    <p class="frase">A máquina que leva a sua ideia ao resultado.</p>
+    <span class="status"><i></i>Máquina ligada</span>
+    <nav class="redes" aria-label="Redes sociais">
+      <a data-link="instagram" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a data-link="canal" href="#" aria-label="Canal no YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a>
+    </nav>
+  </header>
+
+  <div class="faixa entra" aria-label="O que a máquina entrega: Pesquisa de mercado, Oferta, Página de vendas, Vídeo de vendas, Anúncios, Edição de vídeo, Vídeo animado, Artes, Campanha no ar, Pixel e checkout, Painel de dados, Super Cérebro"><div class="faixa__trilho" aria-hidden="true"><div class="faixa__grupo"><span>Pesquisa de mercado</span><span>Oferta</span><span>Página de vendas</span><span>Vídeo de vendas</span><span>Anúncios</span><span>Edição de vídeo</span><span>Vídeo animado</span><span>Artes</span><span>Campanha no ar</span><span>Pixel e checkout</span><span>Painel de dados</span><span>Super Cérebro</span></div><div class="faixa__grupo"><span>Pesquisa de mercado</span><span>Oferta</span><span>Página de vendas</span><span>Vídeo de vendas</span><span>Anúncios</span><span>Edição de vídeo</span><span>Vídeo animado</span><span>Artes</span><span>Campanha no ar</span><span>Pixel e checkout</span><span>Painel de dados</span><span>Super Cérebro</span></div></div></div>
+
+  <section class="links" aria-label="Links">
+    <p class="rotulo entra">Quero conhecer</p>
+
+    <a class="card card--hero largo entra" data-link="ativar" href="#">
+      <span class="miolo">
+        <img class="foto" src="../img/ativar.webp" width="1600" height="893" alt="" fetchpriority="high">
+        <span class="txt">
+          <span class="chip"><i></i>15 profissionais no seu Claude</span>
+          <h2><span class="ln">Ativar o</span><span class="ln dg">Agency Machine</span></h2>
+          <p>Veja como a máquina funciona</p>
+          <span class="botao">Quero conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </span>
+    </a>
+
+
+    <a class="maquina entra" id="maquina" data-link="ativar" href="#" aria-label="Veja como a máquina funciona: você pede, os 6 times trabalham e a página, o vídeo e a campanha saem prontos">
+      <span class="aro" aria-hidden="true"></span>
+      <span class="mq-topo"><span class="mq-tit"><svg viewBox="0 0 663 619" aria-hidden="true"><path fill-rule="evenodd" fill="url(#gm)" d="M546 0C610.617 0 663 52.383 663 117V399.259C663 463.876 610.617 516.259 546 516.259H526.774V618.999L367.164 516.259H117C52.383 516.259 0 463.876 0 399.259V117C0 52.383 52.383 0 117 0H546Z M533 45.188C578.287 45.188 615 81.9 615 127.188V389.188C615 434.475 578.287 471.188 533 471.188H527V566.989L374.258 471.188H130C84.713 471.187 48 434.475 48 389.188V127.188C48 81.9 84.713 45.188 130 45.188H533Z"/><path d="M181.5 151V232M288 151V232" stroke="url(#gm)" stroke-width="45" stroke-linecap="round"/><circle cx="400.5" cy="318" r="46" stroke="url(#gm)" stroke-width="45" fill="none"/></svg>no seu Claude</span><span class="mq-vivo"><i></i>ao vivo</span></span>
+      <span class="mq-chat" aria-hidden="true">
+        <span class="bal bal--eu" id="mq-eu"></span>
+        <span class="bal bal--am" id="mq-am"></span>
+      </span>
+      <span class="mq-times" aria-hidden="true"><span class="time" data-trab="Lendo os anúncios" data-feito="Dossiê pronto"><span class="time__cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><b>Pesquisa</b></span><small>Aguardando</small></span><span class="time" data-trab="Escrevendo" data-feito="Texto pronto"><span class="time__cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg><b>Copy</b></span><small>Aguardando</small></span><span class="time" data-trab="Montando a página" data-feito="Peças prontas"><span class="time__cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.4"/></svg><b>Criação</b></span><small>Aguardando</small></span><span class="time" data-trab="Subindo a campanha" data-feito="No ar"><span class="time__cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg><b>Mídia</b></span><small>Aguardando</small></span><span class="time" data-trab="Ligando o checkout" data-feito="Tudo ligado"><span class="time__cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v5"/></svg><b>Tecnologia</b></span><small>Aguardando</small></span><span class="time" data-trab="Cruzando os números" data-feito="Conferido"><span class="time__cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><b>Dados</b></span><small>Aguardando</small></span></span>
+      <span class="mq-saida" aria-hidden="true"><span class="sai"><b>A página</b><em>Pronta</em></span><span class="sai"><b>O vídeo</b><em>Pronto</em></span><span class="sai"><b>A campanha</b><em>No ar</em></span></span>
+      <span class="mq-cta">Veja como a máquina funciona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <div class="numeros entra" id="numeros">
+      <div class="num"><b data-n="15">15</b><span>especialistas</span></div>
+      <div class="num"><b data-n="6">6</b><span>times</span></div>
+      <div class="num"><b data-n="9" data-pre="+" data-suf=" mil">+9 mil</b><span>pessoas em +65 países</span></div>
+    </div>
+    <p class="nota entra">Nos primeiros 40 dias, segundo agencymachine.com.br</p>
+
+    <a class="card meio entra" data-link="aula" href="#">
+      <img class="foto" src="../img/aula.webp" width="1600" height="893" alt="" loading="lazy">
+      <span class="txt"><h2>Assistir à aula no YouTube</h2><p>Conteúdo gratuito, direto no canal</p></span>
+      <span class="aro" aria-hidden="true"></span>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="card meio entra" data-link="duvidas" href="#">
+      <img class="foto" src="../img/duvidas.webp" width="1600" height="893" alt="" loading="lazy">
+      <span class="txt"><h2>Tirar uma dúvida</h2><p>Preço, renovação, computador, o que vem junto</p></span>
+      <span class="aro" aria-hidden="true"></span>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="card card--premio largo entra" id="premio" data-link="premio" href="#">
+      <img class="foto" src="../img/premio.webp" width="1600" height="893" alt="" loading="lazy">
+      <span class="txt">
+        <span class="chip"><i></i><span id="premio-prazo">Por tempo limitado</span></span>
+        <h2>Prêmio Tirei do Papel</h2><p>Concorra a uma mentoria e a um ano de acesso ao nosso próximo lançamento</p>
+      </span>
+      <span class="aro" aria-hidden="true"></span>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <p class="rotulo entra">Já sou aluno</p>
+
+    <a class="card meio entra" data-link="suporte" href="#">
+      <img class="foto" src="../img/suporte.webp" width="1600" height="893" alt="" loading="lazy">
+      <span class="txt"><h2>Suporte ao aluno</h2><p>Abra um chamado e a equipe responde</p></span>
+      <span class="aro" aria-hidden="true"></span>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="card meio entra" data-link="canal" href="#">
+      <img class="foto" src="../img/canal.webp" width="1600" height="893" alt="" loading="lazy">
+      <span class="txt"><h2>Se inscreva no canal</h2><p>youtube.com/@serakides</p></span>
+      <span class="aro" aria-hidden="true"></span>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </section>
+
+  <footer class="rodape entra">
+    <img src="../marca/agency-machine-logo-horizontal-branco.svg" width="1588" height="619" alt="Agency Machine" loading="lazy">
+    <p>Agency Machine · by Orayon · <span id="ano">2026</span></p>
+  </footer>
+</main>
+
+<script>
+/* ===== CFG: o que se edita sem mexer no resto ===== */
+const CFG = {
+  links: {
+    ativar:   "https://agencymachine.com.br/r1?utm_source=instagram&utm_medium=bio&utm_campaign=bio-links&utm_term=organico&utm_content=ativar",
+    aula:     "https://www.youtube.com/watch?v=cM1X9CJW7gs",
+    duvidas:  "https://agencymachine.com.br/duvidas",
+    premio:   "https://premio.agencymachine.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bio-links&utm_term=organico&utm_content=premio",
+    suporte:  "https://support.agencymachine.com.br/suporte/",
+    canal:    "https://www.youtube.com/@serakides",
+    instagram:"https://www.instagram.com/serakides/"
+  },
+  // Último dia do Prêmio (AAAA-MM-DD). Depois dessa data o cartão some sozinho.
+  // Vazio = cartão fica no ar com "Por tempo limitado".
+  premioAte: "",
+  externos: ["aula","canal","instagram"] // abrem em nova aba
+};
+
+(function(){
+  document.documentElement.classList.add("js");
+  // Links
+  document.querySelectorAll("[data-link]").forEach(a=>{
+    const k=a.dataset.link, url=CFG.links[k];
+    if(!url){a.remove();return}
+    a.href=url;
+    if(CFG.externos.includes(k)){a.target="_blank";a.rel="noopener"}
+  });
+  // Prêmio com prazo
+  const p=document.getElementById("premio");
+  if(p && CFG.premioAte){
+    const fim=new Date(CFG.premioAte+"T23:59:59-03:00");
+    if(Date.now()>fim){p.remove()}
+    else{
+      const dias=Math.ceil((fim-Date.now())/864e5);
+      const dd=CFG.premioAte.split("-").reverse().slice(0,2).join("/");
+      document.getElementById("premio-prazo").textContent = dias<=1 ? "Último dia" : (dias<=7 ? `Faltam ${dias} dias` : `Até ${dd}`);
+    }
+  }
+  document.getElementById("ano").textContent=new Date().getFullYear();
+  // Entrada em sequência
+  const els=[...document.querySelectorAll(".entra")];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=els.indexOf(e.target);e.target.style.transitionDelay=Math.min(i,6)*70+"ms";e.target.classList.add("ok");io.unobserve(e.target)}}),{rootMargin:"0px 0px -5% 0px"});
+  els.forEach(el=>io.observe(el));
+})();
+
+/* ===== v2: máquina ao vivo (roda só quando aparece na tela) ===== */
+(function(){
+  const box=document.getElementById("maquina"); if(!box) return;
+  const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const eu=document.getElementById("mq-eu"), am=document.getElementById("mq-am");
+  const times=[...box.querySelectorAll(".time")], sais=[...box.querySelectorAll(".sai")];
+  const PEDIDO="Quero tirar a minha ideia do papel.", RESPOSTA="Fechado. Chamei o time inteiro.";
+  const final=()=>{eu.textContent=PEDIDO;am.textContent=RESPOSTA;eu.classList.add("on");am.classList.add("on");
+    times.forEach(t=>{t.className="time feito";t.querySelector("small").textContent=t.dataset.feito});sais.forEach(s=>s.classList.add("on"))};
+  if(reduz){final();return}
+  let vivo=false, ciclo=0; const esp=ms=>new Promise(r=>setTimeout(r,ms));
+  async function roda(id){
+    const ok=()=>vivo&&id===ciclo;
+    eu.classList.remove("on");am.classList.remove("on");eu.innerHTML="";am.innerHTML="";
+    times.forEach(t=>{t.className="time";t.querySelector("small").textContent="Aguardando"});sais.forEach(s=>s.classList.remove("on"));
+    await esp(500); if(!ok())return;
+    eu.classList.add("on"); eu.innerHTML='<span class="cursor"></span>';
+    for(let i=1;i<=PEDIDO.length;i++){ if(!ok())return; eu.innerHTML=PEDIDO.slice(0,i)+'<span class="cursor"></span>'; await esp(38); }
+    eu.textContent=PEDIDO; await esp(350); if(!ok())return;
+    am.classList.add("on"); am.innerHTML='<span class="digitando"><b></b><b></b><b></b></span>'; await esp(900); if(!ok())return;
+    am.textContent=RESPOSTA; await esp(450);
+    const durs=[2100,1700,2500,1900,1500,2200];
+    const fim=times.map((t,i)=>(async()=>{await esp(i*260); if(!ok())return;
+      t.style.setProperty("--dur",durs[i]+"ms"); t.className="time trab"; t.querySelector("small").textContent=t.dataset.trab;
+      await esp(durs[i]); if(!ok())return; t.className="time feito"; t.querySelector("small").textContent=t.dataset.feito;})());
+    await Promise.all(fim); if(!ok())return;
+    for(const s of sais){ await esp(380); if(!ok())return; s.classList.add("on"); }
+    await esp(3800); if(ok()) roda(id);
+  }
+  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!vivo){vivo=true;ciclo++;roda(ciclo)} else if(!e.isIntersecting&&vivo){vivo=false} }),{threshold:.25}).observe(box);
+})();
+/* ===== v2: números contando ao aparecer ===== */
+(function(){
+  const nums=[...document.querySelectorAll("#numeros [data-n]")]; if(!nums.length) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fmt=(el,v)=>el.textContent=(el.dataset.pre||"")+v+(el.dataset.suf||"");
+  nums.forEach(el=>fmt(el,0));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect();
+    const t0=performance.now(), D=1400;
+    (function q(t){const k=Math.min(1,(t-t0)/D), ease=1-Math.pow(1-k,3);
+      nums.forEach(el=>fmt(el,Math.round(+el.dataset.n*ease))); if(k<1) requestAnimationFrame(q)})(t0);
+  }),{threshold:.5});
+  io.observe(document.getElementById("numeros"));
+})();
+</script>
+</body>
+</html>
