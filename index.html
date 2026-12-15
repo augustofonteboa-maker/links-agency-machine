@@ -154,6 +154,23 @@ img{display:block;max-width:100%}
   .card--premio:hover .aro{filter:drop-shadow(0 0 7px rgba(150,255,200,1)) drop-shadow(0 0 22px rgba(124,240,180,.7))}
   .card--premio:hover .seta{background:var(--mint)}}
 
+/* Studio Machine: acento limão da marca dele (#F4FFB8 → #D4FF3A → #4FD36B) */
+.card.card--studio{aspect-ratio:auto} /* a altura segue o conteúdo: nunca corta em tela estreita */
+.card--studio .foto{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%)}
+.card--studio::before{background:linear-gradient(90deg,rgba(16,9,22,.88) 0%,rgba(16,9,22,.55) 42%,rgba(16,9,22,0) 72%)}
+.card--studio .txt{position:relative;inset:auto;width:62%;min-height:46cqw;padding:4.6cqw 0 4.6cqw 5.5cqw;text-shadow:0 1px 10px rgba(10,5,16,.7)}
+.card--studio .chip{background:rgba(212,255,58,.1);color:#D4FF3A;border-color:rgba(212,255,58,.32);font-size:clamp(12px,3.2cqw,12.5px);white-space:nowrap}
+.card--studio h2{display:flex;align-items:center;gap:.38em;font-size:min(6.4cqw,36px);line-height:1.02;white-space:nowrap}
+.card--studio h2 img{width:1.1em;height:1.1em;flex:none}
+.card--studio p{font-size:clamp(12px,3.4cqw,15px);max-width:24ch}
+.botao--studio{background:linear-gradient(120deg,#F4FFB8 0%,#D4FF3A 45%,#4FD36B 100%);color:#0d1a05}
+.card--studio .aro{filter:drop-shadow(0 0 5px rgba(212,255,58,.9)) drop-shadow(0 0 14px rgba(79,211,107,.45))}
+.card--studio .aro::before{background:conic-gradient(from var(--ang),rgba(212,255,58,.14) 0deg,rgba(212,255,58,.14) 200deg,rgba(79,211,107,0) 205deg,#4FD36B 270deg,#D4FF3A 320deg,#E9FF8A 342deg,#F8FFE0 356deg,rgba(212,255,58,.14) 360deg)}
+@media (hover:hover){.card--studio:hover{box-shadow:0 18px 50px -20px rgba(212,255,58,.42)}
+  .card--studio:hover .aro{filter:drop-shadow(0 0 7px rgba(230,255,120,1)) drop-shadow(0 0 22px rgba(79,211,107,.7))}
+  .card--studio:hover .botao{filter:brightness(1.08)}.card--studio:hover .botao svg{transform:translateX(4px)}}
+@media (max-width:345px){.card--studio .txt{width:70%}}
+
 /* Rodapé */
 .rodape{margin-top:46px;text-align:center;color:var(--dim);font-size:13px}
 .rodape img{width:150px;height:auto;margin:0 auto 12px;opacity:.9}
@@ -224,6 +241,17 @@ img{display:block;max-width:100%}
       </span>
     </a>
 
+    <a class="card card--studio largo entra" data-link="studio" href="#">
+      <img class="foto" src="img/studio.webp" width="1600" height="893" alt="" loading="lazy">
+      <span class="txt">
+        <span class="chip"><i></i>4 cursos · R$&nbsp;297</span>
+        <h2><img src="marca/studio-machine-simbolo.svg" width="1024" height="1024" alt="">Studio Machine</h2>
+        <p>Criativo, motion, vídeo e foto com o Claude no comando</p>
+        <span class="botao botao--studio">Quero conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+      <span class="aro" aria-hidden="true"></span>
+    </a>
+
     <a class="card meio entra" data-link="aula" href="#">
       <img class="foto" src="img/aula.webp" width="1600" height="893" alt="" loading="lazy">
       <span class="txt"><h2>Assistir à aula no YouTube</h2><p>Conteúdo gratuito, direto no canal</p></span>
@@ -280,6 +308,7 @@ const CFG = {
     duvidas:  "https://agencymachine.com.br/duvidas",
     premio:   "https://premio.agencymachine.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=bio-links&utm_term=organico&utm_content=premio",
     suporte:  "https://support.agencymachine.com.br/suporte/",
+    studio:   "https://augustofonteboa-maker.github.io/studio-machine/?utm_source=instagram&utm_medium=bio&utm_campaign=bio-links&utm_term=organico&utm_content=studio-machine",
     canal:    "https://www.youtube.com/@serakides",
     instagram:"https://www.instagram.com/serakides/"
   },
